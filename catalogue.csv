@@ -1,11 +1,3 @@
-#version=1
-# Which model Local recommends on a machine: by platform, memory and role. Read by Local (Electron) and the Swift app.
-# memory_gb is a bucket's lower bound: for each role, a machine uses the largest bucket at or below its memory that
-# has a row for the role (the smallest such bucket when it has less than all of them).
-# Platforms: mac_unified (Apple silicon), other (Windows, Linux, Intel Macs: GGUF models, system RAM).
-# Roles: balanced (the default), fast, flagship, transcription (Max's Whisper; Electron only).
-# variant: a quant tag, appended to the model as model:variant. min_basert / min_local: the row only applies from
-# these versions on (empty: always); in a bucket, the row asking for the newest versions wins, then the later row.
 platform,memory_gb,role,model,variant,min_basert,min_local
 mac_unified,8,fast,basecompute/gemma-4-E2B-it,,,
 mac_unified,8,balanced,basecompute/gemma-4-E4B-it,,,
